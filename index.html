@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atiqur Rahman Khan Nipun — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-900:#0A0F1A;
+    --ink-800:#0F172A;
+    --ink-700:#141C2E;
+    --paper:#ECE8DC;
+    --paper-dim:#C9C4B4;
+    --trace:#5EEAD4;
+    --trace-dim:#2A5F58;
+    --amber:#F5A623;
+    --white:#F8FAFC;
+    --slate:#8B96A8;
+    --danger:#F0645A;
+    --mono:'JetBrains Mono', monospace;
+    --body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(94,234,212,0.09) 1px, transparent 1px);
+    background-size:26px 26px;
+    background-color:var(--ink-900);
+    color:var(--white);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--trace); color:var(--ink-900);}
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--trace);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- corner-bracket panel, the signature device ---------- */
+  .panel{
+    position:relative;
+    border:1px solid rgba(148,163,184,0.22);
+    background:rgba(20,28,46,0.55);
+    padding:36px;
+  }
+  .panel::before,.panel::after,
+  .panel .cB,.panel .cD{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    border:2px solid var(--trace);
+    opacity:0.85;
+  }
+  .panel::before{top:-1px; left:-1px; border-right:0; border-bottom:0;}
+  .panel::after{top:-1px; right:-1px; border-left:0; border-bottom:0;}
+  .panel .cB{bottom:-1px; left:-1px; border-right:0; border-top:0;}
+  .panel .cD{bottom:-1px; right:-1px; border-left:0; border-top:0;}
+
+  .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--trace);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .tag::before{content:"";width:6px;height:6px;background:var(--trace);display:inline-block;}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(10,15,26,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(148,163,184,0.15);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:16px; padding-bottom:16px;}
+  .brand{font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:0.05em;}
+  .brand span{color:var(--trace);}
+  .navlinks{display:flex; gap:28px; font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase;}
+  .navlinks a{color:var(--slate); transition:color .2s;}
+  .navlinks a:hover{color:var(--trace);}
+  .navlinks a::before{content:"0" attr(data-i) " / "; color:var(--trace-dim); margin-right:2px;}
+
+  @media (max-width:720px){ .navlinks{display:none;} }
+
+  /* ---------- hero ---------- */
+  header.hero{
+    padding:168px 0 90px;
+    position:relative;
+  }
+  .schem-line{
+    position:absolute; left:0; right:0; top:0; height:1px;
+    background:repeating-linear-gradient(to right, var(--trace-dim) 0 6px, transparent 6px 12px);
+    opacity:0.6;
+  }
+  .eyebrow-row{display:flex; align-items:center; gap:14px; margin-bottom:28px; flex-wrap:wrap;}
+  .eyebrow-row .divider{flex:1; height:1px; background:rgba(148,163,184,0.2); min-width:40px;}
+  .id-code{font-family:var(--mono); font-size:11px; color:var(--slate); letter-spacing:0.08em;}
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 220px;
+    gap:44px;
+    align-items:start;
+  }
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr; }
+    .hero-photo-col{order:-1; width:160px;}
+  }
+
+  .hero-photo-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    border:1px solid rgba(148,163,184,0.28);
+    background:var(--ink-800);
+    overflow:hidden;
+  }
+  .hero-photo-frame::before,.hero-photo-frame::after,
+  .hero-photo-frame .cB,.hero-photo-frame .cD{
+    content:"";
+    position:absolute;
+    width:14px; height:14px;
+    border:2px solid var(--trace);
+    opacity:0.9;
+    z-index:2;
+  }
+  .hero-photo-frame::before{top:-1px; left:-1px; border-right:0; border-bottom:0;}
+  .hero-photo-frame::after{top:-1px; right:-1px; border-left:0; border-bottom:0;}
+  .hero-photo-frame .cB{bottom:-1px; left:-1px; border-right:0; border-top:0;}
+  .hero-photo-frame .cD{bottom:-1px; right:-1px; border-left:0; border-top:0;}
+  .hero-photo-frame img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:grayscale(35%) contrast(1.05);
+  }
+  .hero-photo-frame .monogram{
+    width:100%; height:100%;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      repeating-linear-gradient(45deg, rgba(94,234,212,0.05) 0 1px, transparent 1px 9px);
+    font-family:var(--mono); font-weight:800; font-size:15px; letter-spacing:0.08em;
+    color:var(--trace); text-align:center; padding:16px;
+  }
+  .hero-photo-caption{
+    font-family:var(--mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--slate); text-align:center; margin-top:10px;
+  }
+  .hero-photo-caption span{color:var(--trace);}
+
+  h1.name{
+    font-family:var(--mono);
+    font-weight:800;
+    font-size:clamp(34px, 6vw, 68px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    color:var(--white);
+    max-width:14ch;
+  }
+  h1.name .accent{color:var(--trace);}
+
+  .role-line{
+    font-family:var(--body);
+    font-size:clamp(16px, 2.1vw, 20px);
+    color:var(--slate);
+    margin-top:22px;
+    max-width:56ch;
+  }
+  .role-line b{color:var(--paper); font-weight:600;}
+
+  .hero-meta{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+    gap:1px;
+    margin-top:52px;
+    border:1px solid rgba(148,163,184,0.18);
+    background:rgba(148,163,184,0.18);
+  }
+  .hero-meta div{
+    background:var(--ink-800);
+    padding:16px 18px;
+  }
+  .hero-meta .k{font-family:var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--trace-dim); color:var(--trace); opacity:0.75;}
+  .hero-meta .v{font-family:var(--mono); font-size:13px; margin-top:6px; color:var(--paper); word-break:break-word;}
+  .hero-meta a.v:hover{color:var(--trace);}
+
+  /* ---------- section shell ---------- */
+  section{padding:90px 0;}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:44px; flex-wrap:wrap;}
+  .sec-num{font-family:var(--mono); font-size:13px; color:var(--trace-dim); color:var(--trace); opacity:0.55;}
+  .sec-title{font-family:var(--mono); font-weight:700; font-size:clamp(22px,3vw,30px); letter-spacing:-0.01em;}
+  .sec-rule{flex:1; height:1px; background:rgba(148,163,184,0.18); min-width:30px;}
+  .sec-sub{font-family:var(--body); color:var(--slate); max-width:64ch; margin-bottom:44px; margin-top:-24px; font-size:15px;}
+
+  /* ---------- about / education ---------- */
+  .about-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:28px;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+  .about-copy p{color:var(--paper); font-size:16px; margin-bottom:16px;}
+  .about-copy p:last-child{margin-bottom:0;}
+
+  .edu-item{padding:18px 0; border-top:1px solid rgba(148,163,184,0.15);}
+  .edu-item:first-child{border-top:none; padding-top:0;}
+  .edu-row{display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap;}
+  .edu-school{font-family:var(--mono); font-weight:700; font-size:14px; color:var(--white);}
+  .edu-loc{font-family:var(--mono); font-size:11px; color:var(--slate);}
+  .edu-degree{font-size:14px; color:var(--paper); margin-top:6px;}
+  .edu-score{font-family:var(--mono); font-size:12px; color:var(--trace); margin-top:6px;}
+
+  /* ---------- skills ---------- */
+  .skill-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  @media (max-width:900px){ .skill-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .skill-grid{grid-template-columns:1fr;} }
+  .skill-card{padding:20px 20px 22px; border:1px solid rgba(148,163,184,0.18); background:rgba(20,28,46,0.4);}
+  .skill-card h4{font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--trace); margin-bottom:12px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    font-family:var(--mono); font-size:11.5px; color:var(--paper);
+    border:1px solid rgba(148,163,184,0.28);
+    padding:5px 9px;
+  }
+
+  /* ---------- projects ---------- */
+  .proj-list{display:flex; flex-direction:column; gap:0;}
+  .proj{
+    position:relative;
+    padding:34px 0 34px 44px;
+    border-top:1px solid rgba(148,163,184,0.16);
+  }
+  .proj:first-child{border-top:none;}
+  .proj::before{ /* connector node */
+    content:"";
+    position:absolute; left:0; top:42px;
+    width:9px; height:9px;
+    background:var(--ink-900);
+    border:2px solid var(--trace);
+    border-radius:50%;
+  }
+  .proj::after{ /* vertical trace */
+    content:"";
+    position:absolute; left:4px; top:0; bottom:0;
+    width:1px;
+    background:repeating-linear-gradient(to bottom, var(--trace-dim) 0 5px, transparent 5px 10px);
+    opacity:0.7;
+  }
+  .proj:first-child::after{top:42px;}
+  .proj:last-child::after{bottom:calc(100% - 51px);}
+  .proj-top{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:baseline; margin-bottom:10px;}
+  .proj-title{font-family:var(--mono); font-weight:700; font-size:19px; color:var(--white);}
+  .proj-date{font-family:var(--mono); font-size:11px; color:var(--trace); white-space:nowrap;}
+  .proj ul{list-style:none; margin:12px 0 16px; padding:0;}
+  .proj li{position:relative; padding-left:18px; color:var(--paper); font-size:14.5px; margin-bottom:7px;}
+  .proj li::before{content:"›"; position:absolute; left:0; color:var(--trace); font-weight:700;}
+  .stack-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;}
+  .stack-row span{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--ink-900); background:var(--trace); padding:4px 8px;
+  }
+
+  /* ---------- research ---------- */
+  .research-panel{display:grid; grid-template-columns:auto 1fr; gap:28px;}
+  @media (max-width:700px){ .research-panel{grid-template-columns:1fr;} }
+  .doi-block{font-family:var(--mono); font-size:11px; color:var(--trace); border-right:1px dashed rgba(148,163,184,0.3); padding-right:28px; writing-mode:horizontal-tb;}
+  @media (max-width:700px){ .doi-block{border-right:none; border-bottom:1px dashed rgba(148,163,184,0.3); padding-right:0; padding-bottom:16px;} }
+  .research-title{font-family:var(--mono); font-weight:700; font-size:18px; color:var(--white); margin-bottom:10px; line-height:1.4;}
+  .research-venue{font-family:var(--mono); font-size:12px; color:var(--amber); margin-bottom:16px;}
+  .research-panel ul{list-style:none;}
+  .research-panel li{position:relative; padding-left:18px; color:var(--paper); font-size:14.5px; margin-bottom:8px;}
+  .research-panel li::before{content:"›"; position:absolute; left:0; color:var(--trace); font-weight:700;}
+
+  /* ---------- certs + leadership two-col ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media (max-width:800px){ .two-col{grid-template-columns:1fr;} }
+  .cert-item{display:flex; justify-content:space-between; gap:10px; padding:14px 0; border-top:1px solid rgba(148,163,184,0.15); font-size:14px;}
+  .cert-item:first-child{border-top:none;}
+  .cert-name{color:var(--paper);}
+  .cert-year{font-family:var(--mono); font-size:11px; color:var(--trace); white-space:nowrap;}
+
+  .lead-title{font-family:var(--mono); font-weight:700; font-size:15px; color:var(--white); margin-bottom:4px;}
+  .lead-org{font-family:var(--mono); font-size:11px; color:var(--trace); margin-bottom:14px;}
+  .lang-row{display:flex; gap:24px; margin-top:18px; flex-wrap:wrap;}
+  .lang-item{font-family:var(--mono); font-size:12px; color:var(--slate);}
+  .lang-item b{color:var(--paper);}
+
+  /* ---------- contact ---------- */
+  .contact-panel{text-align:center; padding:56px 36px;}
+  .contact-panel h2{font-family:var(--mono); font-size:clamp(24px,4vw,36px); font-weight:800; margin-bottom:14px;}
+  .contact-panel p{color:var(--slate); max-width:52ch; margin:0 auto 32px;}
+  .btn-row{display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:14px 26px; border:1px solid var(--trace); color:var(--trace);
+    transition:all .2s ease; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn:hover{background:var(--trace); color:var(--ink-900);}
+  .btn.solid{background:var(--trace); color:var(--ink-900);}
+  .btn.solid:hover{background:transparent; color:var(--trace);}
+
+  footer{
+    text-align:center; padding:34px 0 50px;
+    font-family:var(--mono); font-size:11px; color:var(--slate);
+  }
+  footer span{color:var(--trace-dim);}
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">A.R.K.<span>_NIPUN</span></div>
+    <div class="navlinks">
+      <a href="#about" data-i="1">About</a>
+      <a href="#skills" data-i="2">Skills</a>
+      <a href="#projects" data-i="3">Projects</a>
+      <a href="#research" data-i="4">Research</a>
+      <a href="#contact" data-i="5">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="schem-line"></div>
+  <div class="wrap">
+    <div class="eyebrow-row">
+      <span class="tag">System online</span>
+      <div class="divider"></div>
+      <span class="id-code">REV. 2026.08 — DHAKA, BD</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1 class="name">Atiqur Rahman<br>Khan <span class="accent">Nipun</span></h1>
+        <p class="role-line">
+          <b>Computer Science undergraduate</b> building across the stack — from PHP/MySQL retail systems
+          to OpenGL urban simulations to IoT-connected health monitors. I like taking a problem apart
+          down to its components, then wiring it back together.
+        </p>
+      </div>
+      <div class="hero-photo-col">
+        <div class="hero-photo-frame">
+          <span class="cB"></span><span class="cD"></span>
+          <!-- Replace the div below with: <img src="your-photo.jpg" alt="Atiqur Rahman Khan Nipun"> -->
+          <div class="monogram">ARK<br>NIPUN</div>
+        </div>
+        <div class="hero-photo-caption">Fig. 01 — <span>Portrait</span></div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <div>
+        <div class="k">Education</div>
+        <div class="v">BSc CS · AIUB</div>
+      </div>
+      <div>
+        <div class="k">CGPA</div>
+        <div class="v">3.29 / 4.00</div>
+      </div>
+      <div>
+        <div class="k">Email</div>
+        <a class="v" href="mailto:atiqurrahmannnipun@gmail.com">atiqurrahmannnipun@gmail.com</a>
+      </div>
+      <div>
+        <div class="k">Phone</div>
+        <a class="v" href="tel:+8801751088797">+880 1751-088797</a>
+      </div>
+      <div>
+        <div class="k">GitHub</div>
+        <a class="v" href="https://github.com/nipun1971" target="_blank" rel="noopener">github.com/nipun1971</a>
+      </div>
+      <div>
+        <div class="k">LinkedIn</div>
+        <a class="v" href="https://linkedin.com/in/atiqur-rahmann-nipun" target="_blank" rel="noopener">/in/atiqur-rahmann-nipun</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About &amp; Education</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>I'm a Computer Science undergraduate at American International University-Bangladesh,
+        drawn to projects that span the full stack of a system — the database schema, the UI on
+        top of it, and occasionally the sensors feeding it data.</p>
+        <p>My recent work moves between three registers: transactional web systems (PHP/MySQL),
+        real-time graphics (C++/OpenGL), and applied research (IoT health monitoring, published
+        at IEEE ICCIT). Outside of coursework, I volunteer with a community welfare committee that
+        runs scholarship exams and relief programs in Dhaka.</p>
+      </div>
+      <div class="panel reveal">
+        <span class="cB"></span><span class="cD"></span>
+        <div class="edu-item">
+          <div class="edu-row">
+            <span class="edu-school">American International University-Bangladesh</span>
+            <span class="edu-loc">Dhaka, BD</span>
+          </div>
+          <div class="edu-degree">Bachelor of Science (BSc) in Computer Science</div>
+          <div class="edu-score">CGPA — 3.29</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-row">
+            <span class="edu-school">Kalatiya Degree College</span>
+            <span class="edu-loc">Dhaka, BD</span>
+          </div>
+          <div class="edu-degree">Higher Secondary Certificate (HSC) — Science</div>
+          <div class="edu-score">GPA — 4.58</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Technical Skills</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card reveal">
+        <h4>Languages</h4>
+        <div class="chip-row">
+          <span class="chip">C++</span><span class="chip">Java</span><span class="chip">C#</span>
+          <span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">Python</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h4>Web &amp; Data</h4>
+        <div class="chip-row">
+          <span class="chip">HTML</span><span class="chip">CSS</span>
+          <span class="chip">MySQL</span><span class="chip">Oracle SQL</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h4>Data Handling</h4>
+        <div class="chip-row">
+          <span class="chip">Excel Processing</span><span class="chip">Dataset Cleaning</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h4>Core Concepts</h4>
+        <div class="chip-row">
+          <span class="chip">OOP</span><span class="chip">DBMS</span><span class="chip">IoT</span>
+          <span class="chip">Data Structures &amp; Algorithms</span><span class="chip">Data Science</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Project Experience</h2>
+      <div class="sec-rule"></div>
+    </div>
+
+    <div class="proj-list">
+      <div class="proj reveal">
+        <div class="proj-top">
+          <span class="proj-title">Mobile Shop &amp; Repairing Management System</span>
+          <span class="proj-date">Sept 2025 – Jan 2026</span>
+        </div>
+        <ul>
+          <li>Built a full-stack web app for inventory sales and repair-workflow tracking at mobile retail outlets.</li>
+          <li>Used AJAX/JSON for asynchronous updates, improving load times and user experience.</li>
+        </ul>
+        <div class="stack-row">
+          <span>PHP</span><span>MySQL</span><span>AJAX</span><span>JSON</span><span>HTML5</span><span>CSS3</span>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="proj-top">
+          <span class="proj-title">3D Urban Life &amp; Transit Animation Project</span>
+          <span class="proj-date">May 2025 – Aug 2025</span>
+        </div>
+        <ul>
+          <li>Built an OpenGL simulation of three urban environments with animated ship navigation and pedestrian AI.</li>
+          <li>Added interactive scenario controls and multi-layered visuals with water and architectural effects.</li>
+        </ul>
+        <div class="stack-row">
+          <span>C++</span><span>OpenGL / GLUT</span>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="proj-top">
+          <span class="proj-title">Virtual Learning &amp; Course Enrollment Platform</span>
+          <span class="proj-date">Jan 2024 – Apr 2024</span>
+        </div>
+        <ul>
+          <li>Built a Java-based platform for browsing, purchasing, and managing educational courses with a working checkout system.</li>
+        </ul>
+        <div class="stack-row">
+          <span>Java</span><span>OOP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Research Publication</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="panel research-panel reveal">
+      <span class="cB"></span><span class="cD"></span>
+      <div class="doi-block">IEEE<br>ICCIT<br>28TH<br>DEC&nbsp;2025</div>
+      <div>
+        <div class="research-title">IoT-Enabled Smart Health Monitoring and Medical Care System for Better Well-being</div>
+        <div class="research-venue">IEEE ICCIT — 28th International Conference · Dec 2025</div>
+        <ul>
+          <li>Co-developed an IoT system for real-time health tracking using sensor data integration and cloud-based monitoring.</li>
+          <li>Contributed to system architecture and performance analysis to ensure accurate data collection and system reliability.</li>
+          <li>Collaborated on technical writing and documentation for the final research paper submission.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Certifications &amp; Leadership</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="two-col">
+      <div class="panel reveal">
+        <span class="cB"></span><span class="cD"></span>
+        <span class="tag" style="margin-bottom:16px; display:inline-flex;">Certifications</span>
+        <div class="cert-item">
+          <span class="cert-name">AI and Business Professional — Microsoft</span>
+          <span class="cert-year">FEB 2026</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Free Course on Data Science and ML — Interactive Cares</span>
+          <span class="cert-year">2025</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Cisco Certification</span>
+          <span class="cert-year">2023</span>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <span class="cB"></span><span class="cD"></span>
+        <span class="tag" style="margin-bottom:16px; display:inline-flex;">Leadership &amp; Activities</span>
+        <div class="lead-title">General Member</div>
+        <div class="lead-org">Adarsha Samaj Kalyan Sangsad — Present</div>
+        <ul style="list-style:none;">
+          <li style="position:relative; padding-left:18px; color:var(--paper); font-size:14px; margin-bottom:8px;"><span style="position:absolute;left:0;color:var(--trace);">›</span>Help organize annual Britti Porikkha scholarship exams for local students.</li>
+          <li style="position:relative; padding-left:18px; color:var(--paper); font-size:14px; margin-bottom:8px;"><span style="position:absolute;left:0;color:var(--trace);">›</span>Support community welfare programs, including educational material and Ramadan relief distribution.</li>
+          <li style="position:relative; padding-left:18px; color:var(--paper); font-size:14px;"><span style="position:absolute;left:0;color:var(--trace);">›</span>Collaborate with the committee to plan social and community development events.</li>
+        </ul>
+        <div class="lang-row">
+          <span class="lang-item"><b>English</b> — Intermediate</span>
+          <span class="lang-item"><b>Bengali</b> — Native</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="panel contact-panel reveal">
+      <span class="cB"></span><span class="cD"></span>
+      <span class="tag" style="margin-bottom:18px; justify-content:center;">Let's build something</span>
+      <h2>Open to internships &amp; collaborative projects</h2>
+      <p>Web systems, graphics, or IoT — if it involves wiring pieces together into something that works, I'd like to hear about it.</p>
+      <div class="btn-row">
+        <a class="btn solid" href="mailto:atiqurrahmannnipun@gmail.com">Email Me</a>
+        <a class="btn" href="https://github.com/nipun1971" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/atiqur-rahmann-nipun" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>&lt;/&gt;</span> Designed &amp; built by Atiqur Rahman Khan Nipun · Dhaka, Bangladesh · 2026
+</footer>
+
+<script>
+  // scroll-reveal for panels and cards
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  els.forEach(el=>io.observe(el));
+
+  // active nav link on scroll
+  const sections = document.querySelectorAll('section[id], header[class="hero"]');
+  const links = document.querySelectorAll('.navlinks a');
+  window.addEventListener('scroll', ()=>{
+    let current = '';
+    sections.forEach(sec=>{
+      const top = sec.offsetTop - 120;
+      if(window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    links.forEach(a=>{
+      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--trace)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
